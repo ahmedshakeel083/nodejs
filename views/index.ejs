@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- <link rel="stylesheet" href="/css/style.css"> -->
+</head>
+
+<body class="w-full h-full m-0 p-0 max-w-full">
+  <div class="main w-full min-h-screen bg-zinc-900 text-white">
+    <form class="w-full pt-2 flex flex-col gap-2" action="/create" method="post">
+      <input type="text" name="title" class="p-3 block w-full border border-zinc-500 rounded-md  text-white"
+        placeholder="Title" required>
+      <textarea name="description" class="p-3 block w-full border border-zinc-500 rounded-md text-white" cols="30"
+        rows="10" placeholder="Description" required></textarea>
+      <button type="submit" class="p-3 block w-full border border-zinc-500 rounded-md text-white">Add
+        Task</button>
+    </form>
+    <div class="w-full mt-2 flex flex-wrap gap-3">
+      <% if(files.length> 0) { %>
+        <% files.forEach((file)=> { %>
+          <div class="w-72 p-3 border border-zinc-500 rounded-md">
+            <h1 class="text-2xl font-bold">
+              <%= file %>
+            </h1>
+            <div class="flex justify-between items-center">
+              <a class="text-blue-400" href="./tasks/<%= file %>">Read more...</a>
+              <a class="text-zinc-400" href="./edit/<%= file %>">Edit</a>
+            </div>
+          </div>
+          <% }) %>
+            <% } else { %>
+              <h1 class="text-2xl font-bold">No tasks found</h1>
+              <% } %>
+    </div>
+  </div>
+  <script src="/js/script.js"></script>
+</body>
+
+</html>
